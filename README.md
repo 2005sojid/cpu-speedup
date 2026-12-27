@@ -9,12 +9,12 @@ Same model, same job, no retraining. Quality is measured before and after.
 </picture>
 
 <!-- summary -->
-| Task | Model | Speed before | Speed after | Gain | Quality before | Quality after | Size |
-|---|---|---:|---:|---:|---:|---:|---:|
-| Object detection | YOLOX-s | 13.8 images/s | 50 images/s | **3.6x** | mAP 42.2 | 42.0 | 72 → 9 MB |
-| Document search | bge-small-en-v1.5 | 32 documents/s | 51 documents/s | **1.6x** | nDCG@10 71.3 | 70.3 | 134 → 34 MB |
-| Re-ranking | ms-marco-MiniLM-L6-v2 | 1.0 queries/s | 1.6 queries/s | **1.5x** | nDCG@10 69.6 | 69.6 | 91 → 23 MB |
-| Speech to text | Whisper small | 6.3 x real time | 11.3 x real time | **1.8x** | WER 3.2 | 3.3 | 967 → 341 MB |
+| Task | Model | Speed | Quality, before → after | Size, before → after |
+|---|---|---:|---:|---:|
+| Object detection | YOLOX-s | **3.6x** | mAP 42.2 → 42.0 | 72 → 9 MB |
+| Document search | bge-small-en-v1.5 | **1.6x** | nDCG@10 71.3 → 70.3 | 134 → 34 MB |
+| Re-ranking | ms-marco-MiniLM-L6-v2 | **1.5x** | nDCG@10 69.6 → 69.6 | 91 → 23 MB |
+| Speech to text | Whisper small | **1.8x** | WER 3.2 → 3.3 | 967 → 341 MB |
 <!-- /summary -->
 
 mAP and nDCG@10 are quality scores, higher is better. WER is the share of wrong words, lower is better.

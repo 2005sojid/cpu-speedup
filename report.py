@@ -45,16 +45,15 @@ def number(value):
 
 
 def charts(data, dark):
-    surface, ink, soft, axis, grey, blue = (
-        ("#191919", "#efefef", "#9c9c9c", "#474747", "#6b6b6b", "#338ced") if dark
-        else ("#ffffff", "#191919", "#666666", "#c2c2c2", "#a8a8a8", "#257de0")
+    ink, soft, axis, grey, blue = (
+        ("#efefef", "#9c9c9c", "#474747", "#6b6b6b", "#338ced") if dark
+        else ("#191919", "#666666", "#c2c2c2", "#a8a8a8", "#257de0")
     )
     plt.rcParams.update({"font.family": "DejaVu Sans", "svg.fonttype": "path", "svg.hashsalt": "cpu-speedup"})
-    figure, axes = plt.subplots(2, 2, figsize=(9.6, 4.9), facecolor=surface)
+    figure, axes = plt.subplots(2, 2, figsize=(9.6, 4.9))
     for plot, (task, (title, model, _, after, _)) in zip(axes.flat, TASKS.items()):
         key, unit, caption = HEADLINE[task]
         values = [data[task]["pytorch"][key], data[task][after][key]]
-        plot.set_facecolor(surface)
         plot.set_xlim(0, 100)
         plot.set_ylim(0, 100)
         plot.axis("off")
@@ -70,17 +69,17 @@ def charts(data, dark):
         plot.plot([16, 16], [12, 68], color=axis, linewidth=1)
     figure.subplots_adjust(0.03, 0.02, 0.99, 0.98, 0.08, 0.1)
     name = ROOT / "assets" / f"speed-{'dark' if dark else 'light'}.svg"
-    figure.savefig(name, facecolor=surface, metadata={"Date": None})
+    figure.savefig(name, transparent=True, metadata={"Date": None})
     plt.close(figure)
 
 
 def summary_table(data):
-    lines = ["| Task | Model | Speed before | Speed after | Gain | Quality before | Quality after | Size |", "|---|---|---:|---:|---:|---:|---:|---:|"]
+    lines = ["| Task | Model | Speed | Quality, before → after | Size, before → after |", "|---|---|---:|---:|---:|"]
     for task, (title, model, metric, after, _) in TASKS.items():
-        a, b, (key, unit, _) = data[task]["pytorch"], data[task][after], HEADLINE[task]
+        a, b, key = data[task]["pytorch"], data[task][after], HEADLINE[task][0]
         lines.append(
-            f"| {title} | {model} | {number(a[key])} {unit} | {number(b[key])} {unit} | **{b[key] / a[key]:.1f}x** "
-            f"| {metric} {a[metric]:.1f} | {b[metric]:.1f} | {a['size_mb']:.0f} → {b['size_mb']:.0f} MB |"
+            f"| {title} | {model} | **{b[key] / a[key]:.1f}x** "
+            f"| {metric} {a[metric]:.1f} → {b[metric]:.1f} | {a['size_mb']:.0f} → {b['size_mb']:.0f} MB |"
         )
     return "\n".join(lines) + "\n"
 
