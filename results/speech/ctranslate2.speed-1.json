@@ -1,0 +1,8 @@
+{
+  "median_ms": 1610.06,
+  "p95_ms": 2504.36,
+  "max_ms": 3246.06,
+  "n": 40,
+  "audio_seconds": 313.3,
+  "times_faster_than_real_time": 4.65
+}
